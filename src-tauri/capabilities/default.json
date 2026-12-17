@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Quyền cơ bản: hộp thoại lưu file và ghi file vào nơi người dùng chọn",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default", "fs:allow-write-file"]
+}

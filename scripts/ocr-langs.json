@@ -1,0 +1,12 @@
+[
+  { "code": "vie", "label": "Tiếng Việt" },
+  { "code": "eng", "label": "English" },
+  { "code": "fra", "label": "Français" },
+  { "code": "deu", "label": "Deutsch" },
+  { "code": "spa", "label": "Español" },
+  { "code": "rus", "label": "Русский" },
+  { "code": "chi_sim", "label": "中文 (giản thể)" },
+  { "code": "chi_tra", "label": "中文 (phồn thể)" },
+  { "code": "jpn", "label": "日本語" },
+  { "code": "kor", "label": "한국어" }
+]
