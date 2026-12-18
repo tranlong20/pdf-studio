@@ -10,6 +10,10 @@ import { unzipSync, strFromU8 } from 'fflate';
 import { layoutPage, blocksFromText, buildDocx, fixCjkSpaces } from '../src/lib/pdf2doc.js';
 import fs from 'node:fs';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { tmpdir as __tmpdir } from 'node:os';
+import { join as __join } from 'node:path';
+const TMP_VN = __join(__tmpdir(), '_vn.pdf');
+const TMP_OCR = __join(__tmpdir(), '_ocrpdf.pdf');
 
 const FONT_B = new Uint8Array(fs.readFileSync('public/fonts/NotoSans-Bold.ttf'));
 const FONT_R = new Uint8Array(fs.readFileSync('public/fonts/NotoSans-Regular.ttf'));
@@ -136,8 +140,8 @@ await t('toàn bộ chữ cái tiếng Việt (mọi dấu) trích ra đúng ngu
     assert.ok(got.includes(want), `pdf.js (${label}):\n got:  ${got.slice(0, 160)}\n want: ${want.slice(0, 160)}`);
     const { spawnSync } = await import('node:child_process');
     if (!spawnSync('pdftotext', ['-v']).error) {
-      fs.writeFileSync('/tmp/_vn.pdf', pdf);
-      const pt = spawnSync('pdftotext', ['/tmp/_vn.pdf', '-'], { encoding: 'utf8' }).stdout.normalize('NFC').replace(/\s+/g, ' ');
+      fs.writeFileSync(TMP_VN, pdf);
+      const pt = spawnSync('pdftotext', [TMP_VN, '-'], { encoding: 'utf8' }).stdout.normalize('NFC').replace(/\s+/g, ' ');
       assert.ok(pt.includes(want), `pdftotext (${label}):\n got:  ${pt.slice(0, 160)}\n want: ${want.slice(0, 160)}`);
     }
   }
@@ -158,8 +162,8 @@ await t('PDF OCR: lớp chữ ẩn có đủ Trung/Nhật/Hàn/Nga/Việt, tìm 
   for (const x of texts) assert.ok(got.includes(x), 'pdf.js thiếu: ' + x);
   const { spawnSync } = await import('node:child_process');
   if (!spawnSync('pdftotext', ['-v']).error) {
-    fs.writeFileSync('/tmp/_ocrpdf.pdf', out);
-    const pt = spawnSync('pdftotext', ['/tmp/_ocrpdf.pdf', '-'], { encoding: 'utf8' }).stdout;
+    fs.writeFileSync(TMP_OCR, out);
+    const pt = spawnSync('pdftotext', [TMP_OCR, '-'], { encoding: 'utf8' }).stdout;
     for (const x of texts) assert.ok(pt.includes(x), 'pdftotext thiếu: ' + x);
   }
   assert.ok(out.length < 60000, 'font rỗng phải rất nhỏ: ' + out.length);
