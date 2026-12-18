@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-latest          # runner Apple Silicon, biên dịch chéo cho Mac Intel
-            args: --target x86_64-apple-darwin
-            rust_target: x86_64-apple-darwin
+          - platform: macos-15-intel         # runner Mac Intel thật, build native
+            args: ''
+            rust_target: ''
           - platform: windows-latest
             args: ''
             rust_target: ''

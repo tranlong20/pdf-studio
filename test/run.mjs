@@ -141,7 +141,7 @@ await t('toàn bộ chữ cái tiếng Việt (mọi dấu) trích ra đúng ngu
     const { spawnSync } = await import('node:child_process');
     if (!spawnSync('pdftotext', ['-v']).error) {
       fs.writeFileSync(TMP_VN, pdf);
-      const pt = spawnSync('pdftotext', [TMP_VN, '-'], { encoding: 'utf8' }).stdout.normalize('NFC').replace(/\s+/g, ' ');
+      const pt = spawnSync('pdftotext', ['-enc','UTF-8',TMP_VN,'-'], { encoding: 'utf8' }).stdout.normalize('NFC').replace(/\s+/g, ' ');
       assert.ok(pt.includes(want), `pdftotext (${label}):\n got:  ${pt.slice(0, 160)}\n want: ${want.slice(0, 160)}`);
     }
   }
@@ -163,7 +163,7 @@ await t('PDF OCR: lớp chữ ẩn có đủ Trung/Nhật/Hàn/Nga/Việt, tìm 
   const { spawnSync } = await import('node:child_process');
   if (!spawnSync('pdftotext', ['-v']).error) {
     fs.writeFileSync(TMP_OCR, out);
-    const pt = spawnSync('pdftotext', [TMP_OCR, '-'], { encoding: 'utf8' }).stdout;
+    const pt = spawnSync('pdftotext', ['-enc','UTF-8',TMP_OCR,'-'], { encoding: 'utf8' }).stdout;
     for (const x of texts) assert.ok(pt.includes(x), 'pdftotext thiếu: ' + x);
   }
   assert.ok(out.length < 60000, 'font rỗng phải rất nhỏ: ' + out.length);
